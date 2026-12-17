@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { media } from "@/lib/media";
 import { site } from "@/lib/site";
-import { Photo } from "@/components/Media";
+import { Photo, Video } from "@/components/Media";
 import { CtaBand } from "@/components/CtaBand";
 import { Check, PageHero, SectionHead } from "@/components/Section";
 
@@ -21,7 +21,10 @@ export default function About() {
     <>
       <PageHero eyebrow="About" title={`Meet ${site.coachName}`} intro="A patient, playful chess coach for young children." />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr]">
-        <Photo item={media.coachPortrait} className="w-full rounded-[2rem] shadow-xl" sizes="(min-width: 1024px) 40vw, 100vw" priority />
+        <div className="grid h-fit gap-4">
+          <Photo item={media.coachPortrait} className="w-full rounded-[2rem] shadow-xl" sizes="(min-width: 1024px) 40vw, 100vw" priority />
+          <Video item={media.introVideo} youtubeId={site.introYoutubeId} poster={media.introPoster} className="rounded-2xl" />
+        </div>
         <div>
           <SectionHead eyebrow="My story" title="Why I teach chess to children" />
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-soft">
@@ -77,7 +80,7 @@ export default function About() {
             ))}
           </div>
           <p className="mt-4 text-sm text-ink-soft">
-            Photos of children are only shared with their parents&apos; written permission. <Link href="/privacy" className="underline">Our privacy promise</Link>.
+            Photos of children are only shared with their parents&apos; written permission. <Link href="/pages/privacy-policy" className="underline">Our privacy promise</Link>.
           </p>
         </div>
       </section>

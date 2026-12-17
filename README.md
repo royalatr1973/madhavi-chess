@@ -5,26 +5,31 @@ Built with Next.js 16, React 19 and Tailwind CSS 4. Hosted on Vercel.
 
 ## What's on the site
 
-- **Home**: intro video, why families choose us, meet the coach, plans with a **USD / EUR / GBP** switch,
-  this week's class times shown **in the visitor's time zone**, video courses, a playable puzzle, FAQ
-- **Live classes** (`/classes`): plans, what a class looks like, levels, schedule
-- **Video courses** (`/courses`, `/courses/<slug>`): course pages with free preview, lesson list and buy button
-- **Free puzzles** (`/puzzles`): interactive mate-in-one puzzles, no login
-- **Tournaments**, **About**, **Contact**
-- **Book a free demo** (`/book`): form that sends the request by email or WhatsApp
-- **Student corner** and **Parent area**: login pages plus a preview of the dashboards (logins open in the next stage)
-- Privacy (GDPR / COPPA), terms and refunds: **draft wording to review**
+The layout follows the Jagadeesh Magic Shop site, with no fees or prices anywhere:
+
+- **Home**: announcement bar, banner slideshow, scrolling message strip, category icons, programme tiles,
+  Live Classes and Video Courses grids, feature strip, meet the coach + intro video, "Watch before you join" clips,
+  puzzle of the day, class times **in the visitor's time zone**, call to action
+- **Programs menu** (drop-down like the shop menu) → **collections** (`/collections/...`, filter and sort) →
+  **programme pages** (`/programs/...`)
+- **Enquiry list** (the list icon, in place of the shop's cart): parents add programmes, then send one enquiry by email
+  or WhatsApp
+- **Search**, **Member Area** (`/a/members`, student corner preview), **Parent area**, **Free puzzles**, **Tournaments**
+- **Book a free demo** (`/book`), **About Us**, **Contact Us** (with FAQ), **Privacy** and **Terms** (draft wording)
+- A floating side bar on the home page, as on the shop site
+
+The first version of the site is kept on the branch `version-1-original`.
 
 ## Editing content
 
 | What | File |
 | --- | --- |
-| Name, email, WhatsApp, social links, coach facts, class times, plans & prices, reviews, tournaments, FAQ | `src/lib/site.ts` |
-| Video courses, lessons, prices, buy links | `src/lib/courses.ts` |
+| Name, announcement, email, WhatsApp, social links, coach facts, class times, menu, icons, reviews, tournaments, FAQ | `src/lib/site.ts` |
+| Programmes (classes and video courses) and collections | `src/lib/programs.ts` |
 | Puzzles | `src/lib/puzzles.ts` |
 | Photos and videos | see **[MEDIA.md](MEDIA.md)** |
 
-Anything left as `null` or an empty list is hidden (prices show "Price on request", reviews stay hidden until real ones are added).
+Anything left as `null` or an empty list is hidden (reviews stay hidden until real ones are added).
 
 ## Run locally
 
@@ -44,6 +49,5 @@ Every push to `main` deploys automatically.
 ## Next stage
 
 - Real student / parent logins (e.g. Supabase or Clerk)
-- Payments in USD / EUR (Stripe Payment Links work today via `buyUrl`; full checkout later)
 - Protected course video streaming with a name watermark (Bunny Stream / Vimeo / Mux)
 - Weekly homework puzzles and progress tracking per student

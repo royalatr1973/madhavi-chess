@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Card, LoginCard, PreviewBadge } from "@/components/PortalPreview";
 import { PageHero } from "@/components/Section";
 
-export const metadata: Metadata = { title: "Student corner", description: "Classes, homework puzzles, progress and video courses for enrolled students." };
+export const metadata: Metadata = { title: "Member Area", description: "Classes, homework puzzles, progress and video courses for enrolled students." };
 
 const progress = [
   ["Jul", 30], ["Aug", 45], ["Sep", 40], ["Oct", 60], ["Nov", 72], ["Dec", 88],
@@ -11,7 +11,7 @@ const progress = [
 export default function Student() {
   return (
     <>
-      <PageHero eyebrow="Student corner" title="Your chess home" intro="Join classes, solve homework puzzles, watch replays and watch your progress grow." />
+      <PageHero eyebrow="Member Area" title="Your chess home" intro="Join classes, solve homework puzzles, watch replays and watch your progress grow." />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.75fr_1.25fr]">
         <LoginCard who="Student" />
         <div className="rounded-3xl bg-cream p-6">

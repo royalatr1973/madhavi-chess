@@ -83,3 +83,12 @@ body {
 .prose-legal h2 { color: var(--color-navy); font-weight: 700; font-size: 1.3rem; margin-top: 2rem; }
 .prose-legal p, .prose-legal ul { margin-top: 0.75rem; }
 .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

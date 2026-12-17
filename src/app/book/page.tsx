@@ -11,7 +11,7 @@ export default function Book() {
       <PageHero
         eyebrow="Free demo class"
         title="Book a free 30-minute demo"
-        intro={`Meet ${site.coachName} online, see how classes work, and find the right level for your child. No payment needed.`}
+        intro={`Meet ${site.coachName} online, see how classes work, and find the right level for your child. It is completely free.`}
       />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.4fr_0.6fr]">
         <BookingForm />

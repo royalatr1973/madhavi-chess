@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Faq } from "@/components/Faq";
+import { BookingForm } from "@/components/BookingForm";
 import { PageHero } from "@/components/Section";
 
 export const metadata: Metadata = { title: "Contact", description: `Get in touch with ${site.name}.` };
@@ -23,6 +25,17 @@ export default function Contact() {
           <h2 className="font-display text-2xl font-bold">Free demo</h2>
           <p className="mt-2 text-ink-soft">The quickest way to get started.</p>
           <Link href="/book" className="btn-navy mt-4 w-full py-3">Book now</Link>
+        </div>
+      </section>
+      <section className="mx-auto max-w-4xl px-5 pb-16">
+        <h2 className="font-display text-3xl font-bold">Questions parents ask</h2>
+        <div className="mb-14 mt-6">
+          <Faq />
+        </div>
+        <h2 className="font-display text-3xl font-bold">Send us a question</h2>
+        <p className="mt-2 text-ink-soft">Add programmes to your enquiry list first if you like; they are included automatically.</p>
+        <div className="mt-6">
+          <BookingForm withList />
         </div>
       </section>
     </>
