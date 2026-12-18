@@ -1,12 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { getProgram } from "@/lib/programs";
 import { site } from "@/lib/site";
+import { useEnquiry } from "./EnquiryProvider";
 import { useSlots } from "./Schedule";
 import { ZoneSelect, zoneLabel } from "./Prefs";
 
-export function BookingForm() {
+export function BookingForm({ withList = false }: { withList?: boolean }) {
   const { zone, slots } = useSlots();
+  const { slugs, remove } = useEnquiry();
+  const chosen = withList ? slugs.map(getProgram).filter((p) => p !== undefined) : [];
   const [sent, setSent] = useState<"email" | "whatsapp" | null>(null);
   const { email, whatsapp } = site.contact;
   const canSend = Boolean(email || whatsapp);
@@ -15,7 +20,8 @@ export function BookingForm() {
     const d = new FormData(form);
     const picked = d.getAll("slots").join(", ") || "Any time";
     return [
-      `Free demo class request – ${site.name}`,
+      withList ? `Enquiry – ${site.name}` : `Free demo class request – ${site.name}`,
+      chosen.length ? `Programmes: ${chosen.map((p) => p.name).join(", ")}` : "",
       "",
       `Parent: ${d.get("parent")}`,
       `Email: ${d.get("email")}`,
@@ -39,13 +45,36 @@ export function BookingForm() {
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       setSent("whatsapp");
     } else if (email) {
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Free demo class – ${site.name}`)}&body=${encodeURIComponent(text)}`;
+      window.location.assign(`mailto:${email}?subject=${encodeURIComponent(withList ? `Enquiry – ${site.name}` : `Free demo class – ${site.name}`)}&body=${encodeURIComponent(text)}`);
       setSent("email");
     }
   };
 
   return (
     <form onSubmit={submit} className="grid gap-5 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8">
+      {withList && (
+        <div>
+          <p className="text-sm font-semibold">Programmes you are asking about</p>
+          {chosen.length ? (
+            <ul className="mt-2 divide-y divide-line rounded-2xl border border-line">
+              {chosen.map((p) => (
+                <li key={p.slug} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <Link href={`/programs/${p.slug}`} className="font-medium hover:underline">
+                    {p.name} <span className="text-sm font-normal text-ink-soft">· {p.kind === "live" ? "Live class" : "Video course"}</span>
+                  </Link>
+                  <button type="button" onClick={() => remove(p.slug)} className="text-sm text-ink-soft underline">
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 rounded-2xl bg-cream p-4 text-sm text-ink-soft">
+              Your list is empty. <Link href="/collections/all" className="font-semibold text-navy underline">Browse programmes</Link>, or just send a general question below.
+            </p>
+          )}
+        </div>
+      )}
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
           Parent&apos;s name
@@ -104,13 +133,13 @@ export function BookingForm() {
         <textarea name="message" rows={3} className="field" />
       </label>
       <p className="text-xs leading-relaxed text-ink-soft">
-        We only ask for your child&apos;s first name and age. Your details are used to arrange the class and nothing else.
+        We only ask for your child&apos;s first name and age. Your details are used to answer you and arrange classes, nothing else.
       </p>
       {canSend ? (
         <div className="flex flex-wrap gap-3">
           {email && (
             <button type="submit" value="email" className="btn-gold px-6 py-3.5">
-              Send request by email
+              {withList ? "Send enquiry by email" : "Send request by email"}
             </button>
           )}
           {whatsapp && (
@@ -121,7 +150,7 @@ export function BookingForm() {
         </div>
       ) : (
         <p className="rounded-xl bg-cream p-4 text-sm font-medium text-navy">
-          Online booking opens very soon. Contact details are being added.
+          Sending opens very soon. Contact details are being added.
         </p>
       )}
       {sent && (

@@ -1,6 +1,7 @@
 # Student and parent accounts
 
-The website uses Supabase Auth email/password sign-in. Only enrolled accounts
+The website uses Supabase Auth email/password sign-in. The existing Member Area
+(`/a/members`) and `/student` share the student login; `/parents` opens parent login. Only enrolled accounts
 created by the coach can access dashboards. A server-verified `app_metadata.role`
 must be `student` or `parent`; user-editable metadata never grants access.
 There are no private application database tables in this release.

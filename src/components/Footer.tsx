@@ -1,60 +1,62 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
-import { Logo } from "./Logo";
+import { programMenu, site } from "@/lib/site";
+import { KnightMark } from "./Logo";
 
 export function Footer() {
   const { email, whatsapp } = site.contact;
-  const socials = Object.entries(site.social).filter(([, url]) => url) as [string, string][];
   const names: Record<string, string> = { youtube: "YouTube", instagram: "Instagram", facebook: "Facebook", lichess: "Lichess", chesscom: "Chess.com" };
+  const socials = Object.entries(site.social).filter(([, url]) => url) as [string, string][];
   return (
-    <footer className="bg-navy-900 text-white/75">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="space-y-4">
-          <Logo light />
-          <p className="max-w-sm text-sm leading-relaxed">
-            {site.tagline}, taught live online for families in the USA and Europe.
-          </p>
-          <Link href="/book" className="btn-gold inline-flex px-5 py-2.5 text-sm">
-            Book a free demo
+    <footer className="mt-16 bg-navy-900 text-white/70">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Link href="/" className="flex items-center gap-2.5">
+            <KnightMark className="h-12 w-12" />
+            <span className="font-display text-2xl font-extrabold text-white">{site.name}</span>
           </Link>
-        </div>
-        <div>
-          <p className="font-semibold text-white">Learn</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="hover:text-white">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="font-semibold text-white">Families</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/student" className="hover:text-white">Student corner</Link></li>
-            <li><Link href="/parents" className="hover:text-white">Parent area</Link></li>
-            <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
-            {email && <li><a href={`mailto:${email}`} className="hover:text-white">{email}</a></li>}
-            {whatsapp && <li><a href={`https://wa.me/${whatsapp}`} className="hover:text-white">WhatsApp</a></li>}
+          <p className="mt-4 font-semibold text-white">Smart moves, happy minds</p>
+          <p className="mt-2">{site.tagline}, taught live online for families in the USA and Europe.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
             {socials.map(([k, url]) => (
-              <li key={k}><a href={url} className="hover:text-white" rel="noopener">{names[k]}</a></li>
+              <a key={k} href={url} target="_blank" rel="noreferrer" className="rounded-full bg-gold px-4 py-2 font-semibold text-navy">
+                {names[k]}
+              </a>
+            ))}
+            {socials.length === 0 && (
+              <Link href="/book" className="rounded-full bg-gold px-4 py-2 font-semibold text-navy">
+                Book a free demo
+              </Link>
+            )}
+          </div>
+        </div>
+        <div>
+          <p className="mb-3 font-semibold text-white">Programs</p>
+          <ul className="space-y-2">
+            <li><Link href="/collections/all" className="hover:text-white">All Programs</Link></li>
+            {programMenu.map((g) => (
+              <li key={g.title}><Link href={g.href} className="hover:text-white">{g.title}</Link></li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="font-semibold text-white">Policies</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/privacy" className="hover:text-white">Privacy &amp; children&apos;s data</Link></li>
-            <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
-            <li><Link href="/refunds" className="hover:text-white">Refunds &amp; cancellations</Link></li>
+          <p className="mb-3 font-semibold text-white">Information</p>
+          <ul className="space-y-2">
+            <li><Link href="/pages/about-us" className="hover:text-white">About Us</Link></li>
+            <li><Link href="/pages/contact-us" className="hover:text-white">Contact Us</Link></li>
+            <li><Link href="/tournaments" className="hover:text-white">Tournaments</Link></li>
+            <li><Link href="/pages/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/pages/terms-conditions" className="hover:text-white">Terms and Conditions</Link></li>
           </ul>
         </div>
+        <div>
+          <p className="mb-3 font-semibold text-white">Contact</p>
+          <p>Online classes for families in the USA and Europe</p>
+          {email && <p className="mt-2 break-all"><a href={`mailto:${email}`} className="hover:text-white">{email}</a></p>}
+          {whatsapp && <p className="mt-2"><a href={`https://wa.me/${whatsapp}`} className="hover:text-white">WhatsApp</a></p>}
+          {!email && !whatsapp && <p className="mt-2">Email and WhatsApp coming soon</p>}
+        </div>
       </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-white/50">© {site.name}. All rights reserved.</p>
-      </div>
+      <p className="border-t border-white/10 py-5 text-center text-xs">© {site.name}. All rights reserved.</p>
     </footer>
   );
 }

@@ -44,7 +44,7 @@ const port = portServer.address().port; await new Promise(resolve => portServer.
 const origin = `http://localhost:${port}`;
 let logs = "";
 const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port)], {
-  env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: providerUrl, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test-public-key", NEXT_PUBLIC_SITE_URL: origin },
+  env: { ...process.env, SUPABASE_URL: providerUrl, SUPABASE_PUBLISHABLE_KEY: "test-public-key", NEXT_PUBLIC_SUPABASE_URL: providerUrl, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test-public-key", NEXT_PUBLIC_SITE_URL: origin },
   stdio: ["ignore", "pipe", "pipe"], windowsHide: true,
 });
 app.stdout.on("data", b => { logs += b; }); app.stderr.on("data", b => { logs += b; });
@@ -72,6 +72,8 @@ try {
   }
   assert.ok(ready, "production server started");
   const student = await session("student"); const parent = await session("parent"); const noRole = await session(null, "no-role"); const expired = await session("student", "expired");
+  const memberPage = await (await request("/a/members")).text();
+  assert.ok(memberPage.includes("Account email") && !memberPage.includes("opening soon"), "existing Member Area opens working login");
   for (const [path, cookie, expected] of [
     ["/student/dashboard", "", "/student"], ["/parents/dashboard", "", "/parents"],
     ["/parents/dashboard", student, "/student/dashboard"], ["/student/dashboard", parent, "/parents/dashboard"],

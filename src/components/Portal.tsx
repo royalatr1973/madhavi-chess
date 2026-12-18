@@ -25,11 +25,11 @@ export async function PortalDashboard({ role }: { role: PortalRole }) {
     <div className="mt-6 grid gap-5 sm:grid-cols-2">
       {role === "student" ? <>
         <PortalTile title="Practise chess" text="Solve our free chess puzzles at your own pace." href="/puzzles" label="Start puzzles" />
-        <PortalTile title="Video courses" text="Explore the course catalogue and available previews." href="/courses" label="Explore courses" />
+        <PortalTile title="Video courses" text="Explore the course catalogue and available previews." href="/collections/video-courses" label="Explore courses" />
         <PortalTile title="Your classes and homework" text="Your coach will share your personal class link and homework directly with your parent or guardian. No personal assignments have been published here yet." />
       </> : <>
-        <PortalTile title="Classes" text="Browse class plans and available teaching times. Confirm your child's assigned class with the coach." href="/classes" label="View class information" />
-        <PortalTile title="Contact the coach" text="Ask about your child's progress, attendance, payments or scheduling." href="/contact" label="Contact Madhavi" />
+        <PortalTile title="Classes" text="Browse class plans and available teaching times. Confirm your child's assigned class with the coach." href="/collections/live-classes" label="View class information" />
+        <PortalTile title="Contact the coach" text="Ask about your child's progress, attendance, payments or scheduling." href="/pages/contact-us" label="Contact Madhavi" />
         <PortalTile title="Progress and payments" text="Your coach will share individual reports and payment details directly with you. No personal reports or invoices have been published here yet." />
       </>}
       <PortalTile title="Account security" text="Choose a new password for this account." href="/auth/update-password" label="Change password" />
