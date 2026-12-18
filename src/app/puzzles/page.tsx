@@ -24,7 +24,7 @@ export default function Puzzles() {
           </section>
         ))}
         <p className="text-center text-lg text-ink-soft">
-          Students get 10 new puzzles every week in the <Link href="/student" className="font-semibold text-navy underline">student corner</Link>.
+          Students get 10 new puzzles every week in the <Link href="/a/members" className="font-semibold text-navy underline">Member Area</Link>.
         </p>
       </div>
     </>

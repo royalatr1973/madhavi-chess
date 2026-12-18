@@ -1,26 +1,49 @@
 # Where to put photos and videos
 
-Put each file at the exact path below (inside the `public` folder), commit it, and Vercel will show it on the next deploy.
+Put each file at the exact path below (inside the `public` folder), commit it, and Vercel shows it on the next deploy.
 Until a file is there, the site shows a dark placeholder with the file's name and path.
 
-Use **.jpg** photos about **1600 px wide** (under ~500 KB each). Videos should be **.mp4**.
+Use **.jpg** photos (under ~500 KB each). Videos should be **.mp4**.
 
-## Photos
+## Home page banner slideshow
+
+| Slide | Computer (about 1920 × 700) | Phone (about 1080 × 1350) |
+| --- | --- | --- |
+| 1 – "Smart moves, happy minds" | `public/images/banners/banner-1.jpg` | `public/images/banners/banner-1-mobile.jpg` |
+| 2 – "Learn chess at home" | `public/images/banners/banner-2.jpg` | `public/images/banners/banner-2-mobile.jpg` |
+
+Until a banner photo is added, a designed navy banner with a chessboard is shown instead.
+
+## Programme photos (like product photos, square, about 1200 × 1200)
+
+| Programme | Main photo | Optional second photo |
+| --- | --- | --- |
+| Small Group Classes | `public/images/programs/small-group-classes.jpg` | `…/small-group-classes-2.jpg` |
+| One-to-One Lessons | `public/images/programs/one-to-one-lessons.jpg` | `…/one-to-one-lessons-2.jpg` |
+| Holiday Chess Camp | `public/images/programs/holiday-chess-camp.jpg` | `…/holiday-chess-camp-2.jpg` |
+| Chess for Beginners | `public/images/programs/chess-for-beginners.jpg` | `…/chess-for-beginners-2.jpg` |
+| Winning Tactics | `public/images/programs/winning-tactics.jpg` | `…/winning-tactics-2.jpg` |
+| Openings Made Easy | `public/images/programs/openings-made-easy.jpg` | `…/openings-made-easy-2.jpg` |
+
+## Category tiles (portrait, 4 : 5, about 1000 × 1250)
+
+| Tile | File |
+| --- | --- |
+| Live Classes | `public/images/categories/live-classes.jpg` |
+| Video Courses | `public/images/categories/video-courses.jpg` |
+| Holiday Camps | `public/images/categories/holiday-camps.jpg` |
+| Free Puzzles | `public/images/categories/puzzles.jpg` |
+| Ages 6–8 / Ages 8–10 / New to Chess (Collections page) | `public/images/categories/ages-6-8.jpg`, `ages-8-10.jpg`, `new-to-chess.jpg` |
+
+## Coach, gallery and tournaments
 
 | Where it shows | File | Shape |
 | --- | --- | --- |
-| Home page + About page: Madhavi's portrait | `public/images/coach/portrait.jpg` | portrait, 4 : 5 |
+| About page: Madhavi's portrait | `public/images/coach/portrait.jpg` | portrait, 4 : 5 |
 | About page: Madhavi teaching online | `public/images/coach/teaching.jpg` | landscape, 3 : 2 |
-| Home page: cover image for the intro video | `public/images/hero/intro-poster.jpg` | wide, 16 : 9 |
-| Classes page: screenshot of a live class | `public/images/classes/live-class.jpg` | wide, 16 : 9 |
-| Plan card: Small group | `public/images/classes/group.jpg` | landscape, 3 : 2 |
-| Plan card: One-to-one | `public/images/classes/private.jpg` | landscape, 3 : 2 |
-| Plan card: Holiday camp | `public/images/classes/camp.jpg` | landscape, 3 : 2 |
-| Course cover: Chess for Beginners | `public/images/courses/chess-for-beginners.jpg` | wide, 16 : 9 |
-| Course cover: Winning Tactics | `public/images/courses/winning-tactics.jpg` | wide, 16 : 9 |
-| Course cover: Openings Made Easy | `public/images/courses/openings-made-easy.jpg` | wide, 16 : 9 |
+| Cover image for the intro video | `public/images/coach/intro-poster.jpg` | wide, 16 : 9 |
+| About page gallery (6 photos) | `public/images/gallery/1.jpg` … `6.jpg` | square |
 | Tournaments page banner | `public/images/tournaments/banner.jpg` | wide, 16 : 9 |
-| About page gallery (6 photos) | `public/images/gallery/1.jpg` … `public/images/gallery/6.jpg` | square, 1 : 1 |
 
 Only use photos of children with their parents' written permission.
 
@@ -28,14 +51,11 @@ Only use photos of children with their parents' written permission.
 
 | Where it shows | File (or setting) |
 | --- | --- |
-| Home page intro video (60–90 seconds) | `public/videos/intro.mp4` **or** set `introYoutubeId` in `src/lib/site.ts` |
-| Free preview lesson on each course page | `public/videos/courses/<course-slug>-preview.mp4` **or** set `previewYoutubeId` for that course in `src/lib/courses.ts` |
+| Intro video, home page "Meet your coach" + About page (60–90 seconds) | `public/videos/intro.mp4` **or** `introYoutubeId` in `src/lib/site.ts` |
+| "Watch Before You Join!" – 3 short upright clips (phone-style, 9 : 16) | `public/videos/clips/1.mp4`, `2.mp4`, `3.mp4` **or** `clipYoutubeIds` in `src/lib/site.ts` |
+| Free preview on each video course page | `public/videos/programs/<programme>-preview.mp4` **or** `previewYoutubeId` in `src/lib/programs.ts` |
 
-Keep files in `public/videos` small (under ~20 MB). Larger videos are better on YouTube (unlisted is fine).
+Keep files in `public/videos` small (under ~20 MB). Longer videos are better on YouTube (unlisted is fine).
 
-### Paid course lessons: do not put them in `public`
-
-Anything in `public` can be downloaded by anyone. Paid lessons should live on a private video host that
-streams only to signed-in buyers and can add the student's name as a watermark, for example
-**Bunny Stream**, **Vimeo** (private, domain-restricted) or **Mux**. Connecting that, along with real student and
-parent logins, is the next stage of the site.
+**Full course lessons should not go in `public`**: anything there can be downloaded by anyone. They belong on a private
+video host (for example Bunny Stream, private Vimeo or Mux) connected to student logins in the next stage.

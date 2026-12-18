@@ -5,7 +5,7 @@ import { Photo } from "@/components/Media";
 import { CtaBand } from "@/components/CtaBand";
 import { Check, PageHero, SectionHead } from "@/components/Section";
 
-export const metadata: Metadata = { title: "Tournaments", description: "Friendly online chess tournaments for students aged 6 to 10." };
+export const metadata: Metadata = { title: "Tournaments", description: "Friendly online chess tournaments for students aged 5 to 15." };
 
 export default function Tournaments() {
   return (

@@ -1,192 +1,182 @@
 import Link from "next/link";
-import { courses } from "@/lib/courses";
 import { media } from "@/lib/media";
+import { programsIn } from "@/lib/programs";
 import { puzzles } from "@/lib/puzzles";
-import { site } from "@/lib/site";
-import { Photo, Video } from "@/components/Media";
-import { CourseCard } from "@/components/CourseCard";
-import { CtaBand } from "@/components/CtaBand";
-import { Faq } from "@/components/Faq";
-import { PlanCards } from "@/components/Plans";
-import { CurrencySwitch } from "@/components/Prefs";
+import { quickCategories, site } from "@/lib/site";
+import { HeroCarousel, type Slide } from "@/components/HeroCarousel";
+import { OfferStrip } from "@/components/Header";
+import { mediaExists, Photo, Video } from "@/components/Media";
+import { ProgramGrid } from "@/components/ProgramCard";
 import { PuzzleBoard } from "@/components/PuzzleBoard";
 import { Reviews } from "@/components/Reviews";
 import { Schedule } from "@/components/Schedule";
-import { Check, Eyebrow, SectionHead } from "@/components/Section";
 
-const reasons = [
-  { icon: "♞", title: "Small, friendly groups", text: "Four to six children of the same level, so every child gets attention and nobody gets left behind." },
-  { icon: "🌍", title: "Times that suit you", text: "Classes are planned for families in the USA and Europe, and every time is shown in your own time zone." },
-  { icon: "🧩", title: "Learning through play", text: "Stories, games and short puzzles keep young minds busy and make thinking ahead feel like fun." },
-  { icon: "📈", title: "Progress you can see", text: "Weekly homework, a progress chart and a monthly note from the coach show how your child is growing." },
+const slideText = [
+  {
+    title: "Smart moves, happy minds",
+    text: "Live chess classes for children aged 5 to 15, at times that suit families in the USA and Europe.",
+    cta: { href: "/book", label: "Book a free demo class" },
+  },
+  {
+    title: "Learn chess at home, any time",
+    text: "Short video courses with puzzles after every lesson, made for young learners.",
+    cta: { href: "/collections/video-courses", label: "Explore video courses" },
+  },
 ];
 
-const steps = [
-  { n: "1", title: "Book a free demo", text: "Choose a time that suits you. It takes two minutes." },
-  { n: "2", title: `Meet ${site.coachName}`, text: "A relaxed 30-minute online class to find your child's level." },
-  { n: "3", title: "Join the right class", text: "Start in a group or one-to-one class matched to your child." },
+const groups = [
+  { title: "Live Classes", slug: "live-classes", href: "/collections/live-classes", note: "Small groups & one-to-one" },
+  { title: "Video Courses", slug: "video-courses", href: "/collections/video-courses", note: "Learn at your own pace" },
+  { title: "Holiday Camps", slug: "holiday-camps", href: "/programs/holiday-chess-camp", note: "Five fun days of chess" },
+  { title: "Free Puzzles", slug: "puzzles", href: "/puzzles", note: "No login needed" },
 ];
+
+const features = [
+  ["🧒", "Made for Ages 5–15", "Stories, games and puzzles"],
+  ["👥", "Small Groups", "Every child gets attention"],
+  ["🌍", "Your Time Zone", "USA & Europe friendly times"],
+  ["📈", "Visible Progress", "Homework & monthly notes"],
+  ["🔒", "Safe Online", "Private links, parent contact only"],
+];
+
+const platforms = ["Zoom", "Google Meet", "Lichess", "Chess.com"];
 
 export default function Home() {
-  const facts = [site.coach.rating, site.coach.yearsCoaching && `${site.coach.yearsCoaching}+ years coaching`, ...site.coach.certifications].filter(Boolean) as string[];
+  const slides: Slide[] = media.banners.map((b, k) => ({
+    desktop: mediaExists(b.desktop.src) ? b.desktop.src : null,
+    mobile: mediaExists(b.mobile.src) ? b.mobile.src : null,
+    desktopPath: b.desktop.src,
+    ...slideText[k],
+  }));
+  const live = programsIn("live-classes");
+  const videos = programsIn("video-courses");
+
   return (
     <>
-      {/* Hero */}
-      <section className="hero-bg text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
-          <div>
-            <Eyebrow light>Online chess for ages 6–10 · USA &amp; Europe</Eyebrow>
-            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[1.0] sm:text-6xl xl:text-7xl">
-              Smart moves, <span className="text-gold">happy minds.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              Live chess classes your child will look forward to, with coach {site.coachName}. Small groups, puzzles between lessons,
-              and class times in your own time zone.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/book" className="btn-gold px-7 py-4 text-lg">
-                Book a free demo class
-              </Link>
-              <Link href="/classes" className="btn-ghost-light px-7 py-4 text-lg">
-                Classes &amp; prices
-              </Link>
-            </div>
-            <ul className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-white/85">
-              {["Free first class", "Live on Zoom or Meet", "Ages 6 to 10", "No experience needed"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-gold" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className="rounded-[1.75rem] bg-white/5 p-2 ring-1 ring-white/10">
-              <Video item={media.introVideo} youtubeId={site.introYoutubeId} poster={media.introPoster} className="rounded-[1.4rem]" />
-            </div>
-            <p className="mt-3 text-center text-sm text-white/60">A quick hello from {site.coachName}</p>
-          </div>
-        </div>
-        <div className="checker-strip h-3" />
-      </section>
+      <HeroCarousel slides={slides} />
+      <OfferStrip />
 
-      {/* Why */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-        <SectionHead
-          eyebrow="Why families choose us"
-          title="Chess that builds focus, patience and confidence"
-          intro="Chess teaches children to slow down, think ahead and keep trying after a mistake. Our classes make that feel like play."
-          center
-        />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {reasons.map((r) => (
-            <div key={r.title} className="rounded-3xl border border-line bg-white p-7 transition hover:shadow-lg">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cream text-3xl" aria-hidden="true">
-                {r.icon}
+      <section className="mx-auto max-w-[1400px] px-4 py-10">
+        <div className="flex gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-8">
+          {quickCategories.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="flex min-w-28 flex-col items-center rounded-2xl border border-line px-3 py-5 text-center transition hover:border-navy hover:shadow-md"
+            >
+              <span className="text-4xl" aria-hidden>
+                {c.icon}
               </span>
-              <h3 className="mt-5 font-display text-2xl font-bold">{r.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{r.text}</p>
+              <span className="mt-2 text-sm font-semibold leading-tight">{c.name}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-4 py-8">
+        <Heading kicker="Find the right fit for your child" title="Explore Our Programs" />
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+          {groups.map((g) => (
+            <Link key={g.title} href={g.href} className="group relative overflow-hidden rounded-2xl bg-navy">
+              <div className="transition duration-500 group-hover:scale-105">
+                <Photo item={media.category(g.slug, g.title)} sizes="(min-width: 1024px) 25vw, 50vw" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5 pt-16 text-white">
+                <p className="text-lg font-bold uppercase tracking-wide">{g.title}</p>
+                <p className="text-sm text-white/75">{g.note}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-4 py-8">
+        <Heading kicker="Learn live with coach Madhavi" title="Live Classes" href="/collections/live-classes" />
+        <ProgramGrid programs={live} />
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-4 py-8">
+        <Heading kicker="Watch, pause, practise" title="Video Courses" href="/collections/video-courses" />
+        <ProgramGrid programs={videos} />
+      </section>
+
+      <section className="my-10 bg-cream">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-6 px-4 py-10 text-center md:grid-cols-5">
+          {features.map(([icon, title, text]) => (
+            <div key={title}>
+              <span className="text-4xl" aria-hidden>
+                {icon}
+              </span>
+              <p className="mt-2 text-sm font-bold uppercase tracking-wide">{title}</p>
+              <p className="text-sm text-ink-soft">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Coach */}
-      <section className="bg-cream">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
-          <Photo item={media.coachPortrait} className="mx-auto w-full max-w-md rounded-[2rem] shadow-2xl" sizes="(min-width: 1024px) 40vw, 90vw" />
-          <div>
-            <SectionHead eyebrow="Meet your coach" title={`Hello, I'm ${site.coachName}`} />
-            <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              I teach chess to children aged 6 to 10 in live online classes, for families across the USA and Europe. My lessons
-              are built around stories, games and puzzles, because young children learn best when they are having fun.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-              Every child moves at their own pace. Whether your child has never seen a chess board or already plays in tournaments,
-              we start where they are and build from there.
-            </p>
-            {facts.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {facts.map((f) => (
-                  <li key={f} className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm">
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link href="/about" className="btn-navy mt-8 px-6 py-3.5">
-              More about {site.coachName}
+      <section className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-10 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <p className="text-sm font-semibold tracking-widest text-gold-700">MEET YOUR COACH</p>
+          <h2 className="mt-2 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Hello, I&apos;m {site.coachName}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+            I teach chess to children aged 5 to 15 in live online classes, for families across the USA and Europe. Lessons are built
+            around stories, games and puzzles, because young children learn best when they are having fun.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/pages/about-us" className="btn-navy px-6 py-3">
+              About {site.coachName}
+            </Link>
+            <Link href="/book" className="btn-gold px-6 py-3">
+              Book a free demo
             </Link>
           </div>
         </div>
+        <Video item={media.introVideo} youtubeId={site.introYoutubeId} poster={media.introPoster} className="rounded-2xl" />
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-        <SectionHead eyebrow="Getting started" title="Three easy steps" center />
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {steps.map((s) => (
-            <li key={s.n} className="relative rounded-3xl border border-line p-8">
-              <span className="font-display text-6xl font-extrabold text-gold">{s.n}</span>
-              <h3 className="mt-2 font-display text-2xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-ink-soft">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Plans */}
-      <section id="classes" className="bg-cream">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow="Live classes" title="Pick the class that fits your child" intro="All classes are live on Zoom or Google Meet. Prices in your currency." />
-            <CurrencySwitch />
-          </div>
-          <div className="mt-12">
-            <PlanCards />
-          </div>
-        </div>
-      </section>
-
-      {/* Schedule */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <SectionHead eyebrow="Class times" title="This week's class times, in your time zone" intro="Choose your time zone and the times change to match. Tap a time to book a free demo." />
-            <ul className="mt-6 space-y-2.5 text-ink-soft">
-              <li className="flex gap-2.5"><Check />Summer time changes are handled for you</li>
-              <li className="flex gap-2.5"><Check />Extra times can be arranged for one-to-one lessons</li>
-            </ul>
-          </div>
-          <Schedule compact />
-        </div>
-      </section>
-
-      {/* Courses */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead
-              eyebrow="Video courses"
-              title="Learn at home, any time"
-              intro="Short video lessons with puzzles to practise. Watch on any device, as often as you like."
-            />
-            <Link href="/courses" className="btn-outline px-5 py-3">
-              All courses
-            </Link>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {courses.map((c) => (
-              <CourseCard key={c.slug} course={c} />
+      <section className="bg-navy-900 py-10">
+        <div className="mx-auto max-w-[1400px] px-4">
+          <p className="text-center font-display text-2xl font-bold text-white">Classes and tournaments run on</p>
+          <div className="mt-6 grid grid-cols-2 items-center gap-4 md:grid-cols-4">
+            {platforms.map((p) => (
+              <div key={p} className="rounded-xl border border-white/15 py-5 text-center text-xl font-bold text-white/85">
+                {p}
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Puzzle */}
+      <section className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-14 lg:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="text-sm font-semibold tracking-widest text-gold-700">SEE A CLASS IN ACTION</p>
+          <h2 className="mt-2 font-display text-4xl font-extrabold leading-tight sm:text-5xl">
+            Watch Before
+            <br />
+            You Join!
+          </h2>
+          <p className="mt-4 text-ink-soft">Short clips from real lessons. See how classes feel before you book your free demo.</p>
+          {site.social.youtube ? (
+            <a href={site.social.youtube} target="_blank" rel="noreferrer" className="btn-navy mt-6 px-8 py-3">
+              Explore Videos
+            </a>
+          ) : (
+            <Link href="/book" className="btn-navy mt-6 px-8 py-3">
+              Book a free demo
+            </Link>
+          )}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {media.clips.map((c, k) => (
+            <Video key={c.src} item={c} youtubeId={site.clipYoutubeIds[k]} className="rounded-2xl" />
+          ))}
+        </div>
+      </section>
+
       <section className="hero-bg text-white">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-          <SectionHead eyebrow="Free puzzle" title="Can your child solve it?" light />
+        <div className="mx-auto max-w-[1400px] px-4 py-16">
+          <p className="text-sm font-semibold tracking-widest text-gold">PUZZLE OF THE DAY</p>
+          <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">Can your child solve it?</h2>
           <div className="mt-10">
             <PuzzleBoard puzzle={puzzles[0]} dark />
           </div>
@@ -196,37 +186,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Families */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:py-24">
-        <SectionHead eyebrow="For enrolled families" title="Everything in one place" center />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { title: "Student corner", text: "Join live classes, solve weekly homework puzzles, watch class replays and see progress grow.", href: "/student", cta: "Student login" },
-            { title: "Parent area", text: "Monthly progress notes, attendance, invoices in your currency and easy rescheduling.", href: "/parents", cta: "Parent login" },
-            { title: "Tournaments", text: "Friendly online tournaments for students, with a certificate for every player.", href: "/tournaments", cta: "See tournaments" },
-          ].map((c) => (
-            <div key={c.title} className="flex flex-col rounded-3xl border border-line p-7">
-              <h3 className="font-display text-2xl font-bold">{c.title}</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-ink-soft">{c.text}</p>
-              <Link href={c.href} className="btn-outline mt-6 py-3">
-                {c.cta}
-              </Link>
-            </div>
-          ))}
-        </div>
+      <section className="mx-auto max-w-[1400px] px-4 py-14">
+        <Heading kicker="Shown in your own time zone" title="This Week's Class Times" />
+        <Schedule compact />
       </section>
 
       <Reviews />
 
-      {/* FAQ */}
-      <section className="bg-cream">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHead eyebrow="Questions" title="Questions parents ask" intro={<>Something else on your mind? <Link href="/contact" className="font-semibold text-navy underline">Get in touch</Link>.</>} />
-          <Faq />
+      <section className="mx-auto max-w-[1400px] px-4 pt-6">
+        <div className="hero-bg rounded-3xl px-8 py-14 text-center text-white">
+          <p className="text-sm font-semibold tracking-widest text-gold">NEW TO CHESS?</p>
+          <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">Find Your Child&apos;s First Class</h2>
+          <p className="mt-4 text-white/75">Easy, beginner-friendly programmes to get started.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/collections/new-to-chess" className="btn-gold px-8 py-3">
+              Explore Programs
+            </Link>
+            <Link href="/book" className="btn-ghost-light px-8 py-3">
+              Book a free demo
+            </Link>
+          </div>
         </div>
       </section>
-
-      <CtaBand />
     </>
+  );
+}
+
+function Heading({ kicker, title, href }: { kicker: string; title: string; href?: string }) {
+  return (
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p className="text-sm text-ink-soft">{kicker}</p>
+        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      </div>
+      {href && (
+        <Link href={href} className="text-sm font-semibold underline underline-offset-4 hover:text-gold-700">
+          Show all
+        </Link>
+      )}
+    </div>
   );
 }

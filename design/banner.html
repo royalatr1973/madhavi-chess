@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@500;600;700&family=Noto+Sans+Symbols+2&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{font-family:Inter,sans-serif;color:#fff;position:relative;
+ background:radial-gradient(1100px 700px at 78% 40%,rgba(242,177,52,.22),transparent 60%),
+ radial-gradient(900px 600px at 0% 110%,rgba(91,192,235,.14),transparent 60%),linear-gradient(135deg,#0b1426,#14213d 55%,#1c2d52)}
+.grain{position:absolute;inset:0;opacity:.045;background-image:linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%),linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%);background-size:120px 120px;background-position:0 0,60px 60px}
+.wrap{position:absolute;inset:0;display:flex;align-items:center}
+.text{position:relative;z-index:2}
+.eyebrow{font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f2b134}
+h1{font-family:'Baloo 2';font-weight:800;line-height:.98}
+h1 span{color:#f2b134}
+p.sub{color:rgba(255,255,255,.8);line-height:1.45}
+.btn{display:inline-block;background:#f2b134;color:#14213d;font-weight:700;border-radius:18px;box-shadow:0 14px 40px -12px rgba(242,177,52,.9)}
+.tags{display:flex;gap:14px;flex-wrap:wrap}
+.tags b{border:2px solid rgba(255,255,255,.25);border-radius:999px;font-weight:600;color:rgba(255,255,255,.9)}
+.stage{position:absolute;perspective:1800px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:14px solid #3b2414;border-radius:10px;
+ box-shadow:0 60px 90px -30px rgba(0,0,0,.8),0 0 0 3px #6b4423 inset;transform:rotateX(52deg) rotateZ(-28deg);transform-style:preserve-3d;
+ background:#b58863}
+.sq{position:relative}
+.l{background:linear-gradient(135deg,#f3dfbd,#e9cfa3)}
+.d{background:linear-gradient(135deg,#bf9168,#a87a52)}
+.pcf{font-family:'Noto Sans Symbols 2';line-height:1}
+.pcf.w{color:#fff;-webkit-text-stroke:2px #14213d;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))}
+.pcf.k{color:#14213d;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))}
+.pc{position:absolute;left:50%;bottom:30%;transform:translateX(-50%) rotateZ(28deg) rotateX(-58deg);transform-origin:50% 100%;font-family:'Noto Sans Symbols 2';line-height:1}
+.w{color:#fff;-webkit-text-stroke:2px #14213d;filter:drop-shadow(0 10px 6px rgba(0,0,0,.45))}
+.k{color:#14213d;-webkit-text-stroke:1px #000;filter:drop-shadow(0 10px 6px rgba(0,0,0,.45))}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.55),transparent 65%);filter:blur(10px)}
+.device{position:absolute;background:#0b1426;border:18px solid #22314f;border-radius:40px;box-shadow:0 60px 100px -30px rgba(0,0,0,.85);overflow:hidden}
+.device .flat{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
+.device .flat .pc{position:static;transform:none;display:flex;align-items:center;justify-content:center;height:100%}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(242,177,52,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.7)}
+.play i{display:block;width:0;height:0;border-style:solid;border-color:transparent transparent transparent #14213d;margin-left:10%}
+.float{position:absolute;font-family:'Noto Sans Symbols 2';opacity:.12;color:#fff}
+.strip{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,#f2b134 0 40px,#14213d 40px 80px)}
+</style></head><body><div class="grain"></div><div class="wrap" id="root"></div>
+<script>
+const P=new URLSearchParams(location.search);const slide=P.get('s'),mobile=P.get('m')==='1';
+const W=mobile?1080:1920,H=mobile?1350:700;document.documentElement.style.setProperty('--w',W+'px');document.documentElement.style.setProperty('--h',H+'px');
+const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+function squares(pos,size,flat){let h='';for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r;const pc=pos[sq];const light=(r+f)%2===1;
+ h+=`<div class="sq ${light?'l':'d'}">${pc?`<span class="${flat?'pcf':'pc'} ${pc===pc.toUpperCase()?'w':'k'}" style="font-size:${size}px;${flat?'display:flex;align-items:center;justify-content:center;height:100%':''}">${G[pc.toLowerCase()]}\uFE0E</span>`:''}</div>`}return h}
+const pos1={a8:'r',c8:'b',e8:'k',h8:'r',b7:'p',d7:'q',f7:'p',g7:'p',e5:'n',c6:'p',d4:'P',f3:'N',c4:'B',e4:'P',g2:'P',h2:'P',d1:'Q',g1:'K',a1:'R'};
+const pos2={g8:'k',f7:'p',g7:'p',h7:'p',c6:'n',e5:'P',d4:'Q',f3:'N',g1:'K',f2:'P',g2:'P',h2:'P',b8:'r',e1:'R'};
+const root=document.getElementById('root');let html='';
+const floats=['♞','♛','♜','♝'].map((g,i)=>`<span class="float" style="font-size:${mobile?160:200}px;left:${mobile?[78,84,2,70][i]:[47,93,52,88][i]}%;top:${mobile?[2,44,96,96][i]:[-6,4,78,74][i]}%;transform:rotate(${[-18,12,-8,20][i]}deg)">${g}\uFE0E</span>`).join('');
+html+=floats;
+if(slide==='1'){
+ const t=`<div class="text" style="${mobile?'position:absolute;left:80px;right:80px;top:90px':'margin-left:150px;width:860px'}">
+  <p class="eyebrow" style="font-size:${mobile?30:24}px">Online chess · ages 5–15 · USA &amp; Europe</p>
+  <h1 style="font-size:${mobile?116:112}px;margin-top:22px">Smart moves,<br><span>happy minds.</span></h1>
+  <p class="sub" style="font-size:${mobile?38:30}px;margin-top:26px;max-width:720px">Live chess classes with coach Madhavi, at times that suit your family.</p>
+  <span class="btn" style="font-size:${mobile?38:30}px;padding:${mobile?'26px 46px':'22px 40px'};margin-top:${mobile?44:40}px">Book a free demo class</span></div>`;
+ const bs=mobile?540:560;
+ const fork={e8:'k',a8:'r',b7:'p',f7:'p',g7:'p',h7:'p',c7:'N',d5:'B',g1:'K',f2:'P',g2:'P',h2:'P',d1:'Q',c6:'p'};
+ const c=(sq)=>{const f='abcdefgh'.indexOf(sq[0]),r=+sq[1];return [(f+.5)*bs/8,(8-r+.5)*bs/8]};
+ const arrow=(a,b)=>{const [x1,y1]=c(a),[x2,y2]=c(b);const ang=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1)-bs/16;const ex=x1+Math.cos(ang)*L,ey=y1+Math.sin(ang)*L;
+  const hx=ex+Math.cos(ang)*bs/22,hy=ey+Math.sin(ang)*bs/22,s1=ang+2.5,s2=ang-2.5,hl=bs/20;
+  return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="#f2b134" stroke-width="${bs/38}" stroke-linecap="round" opacity=".92"/><polygon points="${hx},${hy} ${ex+Math.cos(s1)*hl},${ey+Math.sin(s1)*hl} ${ex+Math.cos(s2)*hl},${ey+Math.sin(s2)*hl}" fill="#f2b134" opacity=".95"/>`};
+ const svg=`<svg style="position:absolute;inset:0;pointer-events:none" width="${bs}" height="${bs}">${arrow('c7','e8')}${arrow('c7','a8')}<circle cx="${c('c7')[0]}" cy="${c('c7')[1]}" r="${bs/15}" fill="none" stroke="#f2b134" stroke-width="${bs/90}"/></svg>`;
+ const flat=`<div style="position:relative;width:${bs}px;height:${bs}px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)">${squares(fork,bs/8*0.8,true)}${svg}</div>`;
+ const st=`<div class="glow" style="width:${bs*1.5}px;height:${bs*1.5}px;${mobile?`left:${(W-bs*1.5)/2}px;top:${H-bs*1.35}px`:`right:${60}px;top:${(H-bs*1.5)/2}px`}"></div>
+ <div style="position:absolute;${mobile?`left:${(W-bs)/2-18}px;top:${H-bs-90}px`:`right:${200}px;top:${(H-bs)/2-18}px`};border:18px solid #3b2414;border-radius:14px;box-shadow:0 60px 90px -30px rgba(0,0,0,.85),0 0 0 3px #6b4423 inset;transform:rotate(${mobile?-3:5}deg)">${flat}</div>
+ <div style="position:absolute;${mobile?`right:110px;top:${H-bs-130}px`:`right:${140}px;top:${(H-bs)/2-50}px`};background:#fff;color:#14213d;font-weight:700;font-size:${mobile?30:24}px;padding:${mobile?'14px 26px':'12px 22px'};border-radius:16px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);transform:rotate(${mobile?3:-4}deg)">♞ Knight fork!</div>`;
+ html+=st+t;
+}else{
+ const t=`<div class="text" style="${mobile?'position:absolute;left:80px;right:80px;top:90px':'margin-left:150px;width:820px'}">
+  <p class="eyebrow" style="font-size:${mobile?30:24}px">Video courses for young learners</p>
+  <h1 style="font-size:${mobile?120:104}px;margin-top:22px">Learn chess<br>at home, <span>any time.</span></h1>
+  <p class="sub" style="font-size:${mobile?38:30}px;margin-top:26px;max-width:700px">Short, friendly lessons with puzzles after every video.</p>
+  <div class="tags" style="margin-top:${mobile?40:36}px">${['Beginners','Tactics','Openings'].map(x=>`<b style="font-size:${mobile?32:26}px;padding:${mobile?'14px 30px':'12px 26px'}">${x}</b>`).join('')}</div></div>`;
+ const dw=mobile?860:820,dh=mobile?520:560;
+ const dev=`<div class="glow" style="width:${dw*1.2}px;height:${dw*1.2}px;${mobile?`left:${(W-dw*1.2)/2}px;top:${H-dh-260}px`:`right:${60}px;top:${(H-dw*1.2)/2}px`}"></div>
+ <div class="device" style="width:${dw}px;height:${dh}px;${mobile?`left:${(W-dw)/2}px;top:${H-dh-80}px`:`right:${150}px;top:${(H-dh)/2}px;transform:rotate(-4deg)`}">
+  <div style="display:flex;height:100%"><div class="flat" style="width:${dh-36}px;flex:none">${squares(pos2,(dh-36)/8*0.8)}</div>
+  <div style="flex:1;padding:34px 30px;display:flex;flex-direction:column;gap:18px;background:#14213d">
+   <p style="font-family:'Baloo 2';font-weight:800;font-size:34px;color:#f2b134">Lesson 2</p><p style="font-size:24px;font-weight:600;line-height:1.3">The knight fork</p>
+   ${[90,70,80,55].map(w=>`<span style="display:block;height:14px;width:${w}%;border-radius:8px;background:rgba(255,255,255,.14)"></span>`).join('')}
+   <span style="margin-top:auto;display:block;height:12px;border-radius:8px;background:rgba(255,255,255,.14)"><span style="display:block;height:100%;width:45%;border-radius:8px;background:#f2b134"></span></span></div></div>
+  <div class="play" style="width:130px;height:130px;left:${(dh-36)/2}px"><i style="border-width:30px 0 30px 48px"></i></div></div>`;
+ html+=dev+t;
+}
+html+=`<div class="strip" style="height:${mobile?22:18}px"></div>`;
+root.innerHTML=html;
+</script></body></html>

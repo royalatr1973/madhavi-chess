@@ -10,14 +10,14 @@ export function CtaBand() {
           Your child&apos;s first chess class is on us
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">
-          Book a free 30-minute demo with {site.coachName}. No payment details needed.
+          Book a free 30-minute demo with {site.coachName}. It takes about 30 minutes.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/book" className="btn-gold px-7 py-4 text-lg">
             Book a free demo class
           </Link>
-          <Link href="/classes" className="btn-ghost-light px-7 py-4 text-lg">
-            See classes & times
+          <Link href="/collections/all" className="btn-ghost-light px-7 py-4 text-lg">
+            See all programmes
           </Link>
         </div>
       </div>
