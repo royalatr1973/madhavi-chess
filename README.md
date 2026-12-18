@@ -1,6 +1,6 @@
 # Madhavi Chess
 
-Website for Madhavi's online chess classes for children aged 6 to 10 (USA & Europe).
+Website for Madhavi's online chess classes for children aged 5 to 15 (USA & Europe).
 Built with Next.js 16, React 19 and Tailwind CSS 4. Hosted on Vercel.
 
 ## What's on the site
@@ -12,7 +12,7 @@ Built with Next.js 16, React 19 and Tailwind CSS 4. Hosted on Vercel.
 - **Free puzzles** (`/puzzles`): interactive mate-in-one puzzles, no login
 - **Tournaments**, **About**, **Contact**
 - **Book a free demo** (`/book`): form that sends the request by email or WhatsApp
-- **Student corner** and **Parent area**: login pages plus a preview of the dashboards (logins open in the next stage)
+- **Student corner** and **Parent area**: Supabase email/password login, role-protected dashboards, sign-out and password recovery. Connect your Supabase project using **[AUTH_SETUP.md](AUTH_SETUP.md)** before enabling production access.
 - Privacy (GDPR / COPPA), terms and refunds: **draft wording to review**
 
 ## Editing content
@@ -43,7 +43,7 @@ Every push to `main` deploys automatically.
 
 ## Next stage
 
-- Real student / parent logins (e.g. Supabase or Clerk)
+- Connect Supabase, configure SMTP and provision enrolled accounts (see **[AUTH_SETUP.md](AUTH_SETUP.md)**)
 - Payments in USD / EUR (Stripe Payment Links work today via `buyUrl`; full checkout later)
 - Protected course video streaming with a name watermark (Bunny Stream / Vimeo / Mux)
 - Weekly homework puzzles and progress tracking per student

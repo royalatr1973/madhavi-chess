@@ -13,7 +13,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li>From parents: name, email address, country and time zone, and payment records.</li>
-        <li>About children: first name, age and chess level only. We never ask a child for an email address or contact details.</li>
+        <li>About children: first name, age and chess level only. Student login accounts use an email address managed by a parent or guardian; children do not need a personal email. Supabase Auth manages account passwords and sessions.</li>
         <li>Class recordings, only where the parent has agreed.</li>
       </ul>
       <h2>How we use it</h2>
@@ -31,7 +31,7 @@ export default function Privacy() {
       <h2>Your rights</h2>
       <p>You can ask to see, correct or delete your or your child&apos;s data at any time by emailing [email address]. In the EU and UK you can also complain to your data protection authority.</p>
       <h2>Cookies</h2>
-      <p>This site stores your chosen currency and time zone in your browser. It uses no advertising or tracking cookies.</p>
+      <p>This site stores your chosen currency and time zone in your browser. Essential authentication cookies keep you signed in to your student or parent account. It uses no advertising or tracking cookies.</p>
     </LegalPage>
   );
 }

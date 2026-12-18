@@ -63,7 +63,7 @@ export function BookingForm() {
           Child&apos;s age
           <select name="age" required className="field" defaultValue="">
             <option value="" disabled>Choose</option>
-            {[5, 6, 7, 8, 9, 10, 11, 12].map((a) => (
+            {[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((a) => (
               <option key={a}>{a}</option>
             ))}
           </select>

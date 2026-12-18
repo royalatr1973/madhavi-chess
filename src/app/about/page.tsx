@@ -6,7 +6,7 @@ import { Photo } from "@/components/Media";
 import { CtaBand } from "@/components/CtaBand";
 import { Check, PageHero, SectionHead } from "@/components/Section";
 
-export const metadata: Metadata = { title: `About ${site.coachName}`, description: `Meet ${site.coachName}, online chess coach for children aged 6 to 10.` };
+export const metadata: Metadata = { title: `About ${site.coachName}`, description: `Meet ${site.coachName}, online chess coach for children aged 5 to 15.` };
 
 export default function About() {
   const { rating, yearsCoaching, certifications, basedIn } = site.coach;
@@ -26,7 +26,7 @@ export default function About() {
           <SectionHead eyebrow="My story" title="Why I teach chess to children" />
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink-soft">
             <p>
-              I teach chess to children aged 6 to 10 in live online classes, for families across the USA and Europe.
+              I teach chess to children aged 5 to 15 in live online classes, for families across the USA and Europe.
             </p>
             <p>
               Chess gives young children something rare: a reason to sit still, think carefully, and try again after a mistake.

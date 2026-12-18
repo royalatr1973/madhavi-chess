@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { CurrencySwitch } from "@/components/Prefs";
 import { PageHero } from "@/components/Section";
 
-export const metadata: Metadata = { title: "Video courses", description: "Recorded chess video courses for children aged 6 to 10. Watch any time." };
+export const metadata: Metadata = { title: "Video courses", description: "Recorded chess video courses for children aged 5 to 15. Watch any time." };
 
 export default function Courses() {
   return (

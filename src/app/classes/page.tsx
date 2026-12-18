@@ -8,12 +8,12 @@ import { CurrencySwitch } from "@/components/Prefs";
 import { Schedule } from "@/components/Schedule";
 import { Check, PageHero, SectionHead } from "@/components/Section";
 
-export const metadata: Metadata = { title: "Live classes & prices", description: "Live online chess classes for ages 6–10: small groups, one-to-one lessons and holiday camps." };
+export const metadata: Metadata = { title: "Live classes & prices", description: "Live online chess classes for ages 5–15: small groups, one-to-one lessons and holiday camps." };
 
 const levels = [
-  { name: "Pawn", ages: "Ages 6–7", text: "How the pieces move, simple captures and first checkmates." },
-  { name: "Knight", ages: "Ages 7–9", text: "Basic tactics, safe openings and winning with extra pieces." },
-  { name: "Rook", ages: "Ages 8–10", text: "Combinations, endgames and playing in tournaments." },
+  { name: "Pawn", ages: "Ages 5–15", text: "How the pieces move, simple captures and first checkmates." },
+  { name: "Knight", ages: "Ages 5–15", text: "Basic tactics, safe openings and winning with extra pieces." },
+  { name: "Rook", ages: "Ages 5–15", text: "Combinations, endgames and playing in tournaments." },
 ];
 
 export default function Classes() {
@@ -22,7 +22,7 @@ export default function Classes() {
       <PageHero
         eyebrow="Live classes"
         title="Live online classes, in your time zone"
-        intro="Small groups and private lessons on Zoom or Google Meet, for children aged 6 to 10."
+        intro="Small groups and private lessons on Zoom or Google Meet, for children aged 5 to 15."
       />
       <section className="mx-auto max-w-7xl px-5 py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">

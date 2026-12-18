@@ -35,7 +35,7 @@ export default function Home() {
       <section className="hero-bg text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <Eyebrow light>Online chess for ages 6–10 · USA &amp; Europe</Eyebrow>
+            <Eyebrow light>Online chess for ages 5–15 · USA &amp; Europe</Eyebrow>
             <h1 className="mt-4 font-display text-5xl font-extrabold leading-[1.0] sm:text-6xl xl:text-7xl">
               Smart moves, <span className="text-gold">happy minds.</span>
             </h1>
@@ -52,7 +52,7 @@ export default function Home() {
               </Link>
             </div>
             <ul className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-white/85">
-              {["Free first class", "Live on Zoom or Meet", "Ages 6 to 10", "No experience needed"].map((t) => (
+              {["Free first class", "Live on Zoom or Meet", "Ages 5 to 15", "No experience needed"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-gold" />
                   {t}
@@ -98,7 +98,7 @@ export default function Home() {
           <div>
             <SectionHead eyebrow="Meet your coach" title={`Hello, I'm ${site.coachName}`} />
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              I teach chess to children aged 6 to 10 in live online classes, for families across the USA and Europe. My lessons
+              I teach chess to children aged 5 to 15 in live online classes, for families across the USA and Europe. My lessons
               are built around stories, games and puzzles, because young children learn best when they are having fun.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-ink-soft">

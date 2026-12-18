@@ -26,7 +26,7 @@ export const courses: Course[] = [
   {
     slug: "chess-for-beginners",
     name: "Chess for Beginners",
-    ages: "Ages 6–8",
+    ages: "Ages 5–15",
     level: "Beginner",
     summary: "From how the pieces move to the first checkmates, in short lessons made for young children.",
     outcomes: ["Set up the board and move every piece", "Understand check, checkmate and stalemate", "Play a complete game with confidence"],
@@ -49,7 +49,7 @@ export const courses: Course[] = [
   {
     slug: "winning-tactics",
     name: "Winning Tactics",
-    ages: "Ages 8–10",
+    ages: "Ages 5–15",
     level: "Improver",
     summary: "Forks, pins and skewers: the tricks that win games, with puzzles after every lesson.",
     outcomes: ["Spot forks, pins and skewers", "Look for checks, captures and threats", "Win material and keep it"],
@@ -70,7 +70,7 @@ export const courses: Course[] = [
   {
     slug: "openings-made-easy",
     name: "Openings Made Easy",
-    ages: "Ages 8–10",
+    ages: "Ages 5–15",
     level: "Intermediate",
     summary: "Good first moves and simple plans, without memorising long lines.",
     outcomes: ["Follow the three golden rules of the opening", "Avoid the common early traps", "Have a simple plan with White and with Black"],

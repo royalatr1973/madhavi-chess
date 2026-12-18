@@ -9,9 +9,9 @@ export const site = {
   name: "Madhavi Chess",
   coachName: "Madhavi",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://madhavi-chess.vercel.app",
-  tagline: "Online chess classes for children aged 6 to 10",
+  tagline: "Online chess classes for children aged 5 to 15",
   description:
-    "Friendly live online chess classes for children aged 6 to 10 in the USA and Europe, with video courses, puzzles and tournaments. Book a free demo class.",
+    "Friendly live online chess classes for children aged 5 to 15 in the USA and Europe, with video courses, puzzles and tournaments. Book a free demo class.",
 
   /** Contact details. Leave null to hide. */
   contact: {
@@ -137,7 +137,7 @@ export const nav = [
 export const faqs = [
   {
     q: "Is my child too young to start?",
-    a: "Six is a lovely age to start. Classes use stories, games and short puzzles so younger children stay engaged, and no earlier chess knowledge is needed.",
+    a: "Children can start from age five. We welcome ages 5 to 15 and group children by experience and learning pace. Classes use stories, games and short puzzles so younger children stay engaged, and no earlier chess knowledge is needed.",
   },
   {
     q: "What happens in the free demo class?",
